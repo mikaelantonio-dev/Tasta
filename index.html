@@ -250,6 +250,23 @@ footer{background:var(--oliva-esc);color:var(--creme);padding:64px 0 96px;font-s
   footer{padding-bottom:40px}
   .rodape{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
 }
+/* ---- celular: nada pode empurrar a página para o lado ---- */
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,iframe,video{max-width:100%}
+.duas>*,label{min-width:0}
+input[type=date]{min-width:0;-webkit-appearance:none;appearance:none;min-height:50px;display:block}
+select{text-overflow:ellipsis}
+@media(max-width:899px){
+  /* no celular a animação de entrada vem de baixo, não dos lados (era o que fazia a tela "balançar") */
+  .rv.esq,.rv.dir{transform:translateY(30px)}
+  .rv.on{transform:none}
+  body{padding-bottom:84px} /* espaço para o botão fixo "Reservar mesa" não cobrir o rodapé */
+}
+@media(max-width:380px){
+  .hero .acoes{flex-direction:column}
+  .duas{grid-template-columns:1fr}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.hero-txt > *{opacity:1;transform:none}
@@ -683,7 +700,7 @@ pesEl.add(new Option("Mais de 12","mais de 12")); pesEl.value=2;
 const hoje=new Date(); hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset()); dataEl.min=hoje.toISOString().slice(0,10);
 function preencherHoras(){
   horaEl.innerHTML="";
-  if(!dataEl.value){ horaEl.add(new Option("Escolha a data","")); return; }
+  if(!dataEl.value){ horaEl.add(new Option("Escolha o dia","")); return; }
   const dia=new Date(dataEl.value+"T12:00").getDay();
   if(dia===1||dia===2){ horaEl.add(new Option("Fechado neste dia","")); return; }
   (dia===0?almoco:almoco.concat(jantar)).forEach(h=>horaEl.add(new Option(h,h)));
